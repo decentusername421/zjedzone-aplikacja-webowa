@@ -1,0 +1,334 @@
+
+ body {
+    margin: 0;
+  font-family: "Poppins", Arial, sans-serif;
+  background: #f7f3fa;
+  color: #4a004a;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+
+header {
+  text-align: center;
+  padding: 50px 20px;
+  background: #c8a2c8;
+  color: white;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+  margin-bottom: 10px;
+  letter-spacing: 2px;
+  font-weight: 600;
+}
+
+p {
+  font-weight: 400;
+  font-size: 1.1rem;
+}
+
+/*ogólne przysiski*/
+.btn {
+  display: inline-block;
+  background: #c8a2c8;
+  color: white;
+  padding: 15px 25px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: bold;
+  margin: 10px;
+  transition: background 0.3s;
+}
+
+.btn:hover {
+  background: #b48eb4;
+}
+
+.btn.secondary {
+  background: #c8a2c8;
+  color: #4a004a;
+}
+
+.btn.secondary:hover {
+  background: #c3a3c3;
+}
+
+.btn:active {
+  background: #9c7a9c;
+  transform: scale(0.97);
+  transition: background 0.1s, transform 0.1s;
+}
+
+
+footer {
+  margin-top: auto;
+  text-align: center;
+  padding: 20px;
+  font-size: 14px;
+  background: #f0e6f5;
+  color: #4a004a;
+}
+
+/* ogólne formularze*/
+.form-container {
+  background: white;
+  max-width: 400px;
+  margin: 40px auto;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  text-align: left;
+}
+
+.form-container h2 {
+  text-align: center;
+  color: #4a004a;
+}
+
+label {
+  display: block;
+  margin-top: 15px;
+  font-weight: 600;
+  color: #4a004a;
+}
+
+input,
+input[type="text"],
+input[type="number"] {
+  width: 100%;
+  padding: 10px;
+  margin-top: 5px;
+  border: 1px solid #c8a2c8;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: border-color 0.3s;
+}
+
+input:focus {
+  outline: none;
+  border-color: #a16ca1;
+}
+
+button,
+form button {
+  display: block;
+  width: 100%;
+  margin-top: 20px;
+  background: #c8a2c8;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: bold;
+  transition: background 0.3s;
+}
+
+button:hover,
+form button:hover {
+  background: #c2a0c2;
+}
+
+/*rejestracja*/
+.register-form button {
+  background: #c292d4;
+}
+
+.register-form button:hover {
+  background: #b17fc2;
+}
+
+/* dodawanie*/
+.add-page form {
+  padding: 0 20px;
+  box-sizing: border-box;
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.add-page form button {
+  background-color: #c8a2c8;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: bold;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
+  width: calc(100% + 20px);
+  margin: 20px -20px 0 0; 
+  display: block;
+  box-sizing: border-box;
+}
+
+
+.add-page form button:hover {
+  background-color: #b48eb4;
+  transform: translateY(-2px);
+}
+
+.toggle-buttons {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.toggle-buttons .btn {
+  margin: 5px;
+  padding: 10px 20px;
+}
+
+.toggle-buttons .btn.active {
+  background: #b48eb4;
+  color: white;
+}
+
+
+.ingredients label {
+  margin-top: 10px;
+}
+
+/*Sekcja Edycja*/
+#editSection {
+  text-align: center;
+  margin-top: 40px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  padding: 25px 0 15px; 
+  padding-bottom: 20px; 
+  box-sizing: border-box;
+}
+.user-items {
+  list-style: none;
+  padding: 0 20px 20px;
+  max-width: 560px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.user-items li {
+  background: #f0e6f5;
+  border-left: 5px solid #7a2a7a;
+  border-radius: 8px;
+  padding: 12px 15px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #4a004a;
+  font-weight: 500;
+}
+
+.user-items button {
+ background: none;
+  border: none;
+  color: #7a2a7a;
+  font-weight: bold;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.user-items button.edit:hover {
+  color: #b06fb0;
+}
+
+.user-items button.delete:hover {
+  color: #c84b4b;
+}
+
+.tag {
+  background: #d8b7dd;
+  color: #4a004a;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  margin-right: 10px;
+}
+
+.tag.posilek {
+  background: #c9aee0;
+}
+
+/* przyciski dodaj/edytuj */
+.mode-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.mode-buttons .btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+#showAddMode {
+  background-color: #d6b2d6;
+  color: white;
+}
+
+#showAddMode:hover {
+  background-color: #c2a0c2;
+}
+
+#showEditMode {
+  background-color: #d0b4cc;
+  color: #333;
+}
+
+#showEditMode:hover {
+  background-color: #bfa1ba;
+}
+
+/* Dodaj i Edytuj małe ekrany */
+@media (max-width: 600px) {
+  .mode-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .mode-buttons .btn {
+    width: 80%;
+    margin: 5px 0;
+  }
+}
+/*okienko wyszukiwania*/
+
+
+.search-box:focus {
+  outline: none;
+  border-color: #a16ca1;
+}
+.search-container {
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto 20px;
+  padding: 0; 
+  box-sizing: border-box;
+}
+
+.search-box {
+  display: block;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #c8a2c8;
+  border-radius: 8px;
+  font-size: 1rem;
+  color: #4a004a;
+  transition: border-color 0.3s;
+  box-sizing: border-box; 
+}
+
