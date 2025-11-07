@@ -1,67 +1,66 @@
 
  body {
-    margin: 0;
+  margin: 0;
   font-family: "Poppins", Arial, sans-serif;
-  background: #f7f3fa;
+  background: linear-gradient(120deg,#9b6fb5,#d3b6e0, #c8e6df, #f7d4c8);
+  background-size: 300% 300%;
+  animation: bannerGradient 20s ease infinite;
   color: #4a004a;
   display: flex;
   flex-direction: column;
   min-height: 100vh;
   line-height: 1.6;
+  
 }
 
-
-header {
-  text-align: center;
-  padding: 50px 20px;
-  background: #c8a2c8;
-  color: white;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+.hero header {
+  background: none;
+  box-shadow: none;
+  padding: 0;
+  margin: 0;
 }
 
-h1 {
-  margin-bottom: 10px;
-  letter-spacing: 2px;
-  font-weight: 600;
+.hero h1, .hero p {
+  text-shadow: 0 2px 6px rgba(0,0,0,0.4);
 }
 
-p {
-  font-weight: 400;
-  font-size: 1.1rem;
-}
 
 /*ogólne przysiski*/
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  padding: 40px 0;
+}
+
 .btn {
   display: inline-block;
-  background: #c8a2c8;
+  background: linear-gradient(120deg,#9b6fb5, #d3b6e0,#c8e6df);
+  background-size: 200% 200%;
+  animation: buttonGradient 12s ease infinite;
   color: white;
   padding: 15px 25px;
-  border-radius: 5px;
+  border-radius: 30px;
   text-decoration: none;
   font-weight: bold;
   margin: 10px;
-  transition: background 0.3s;
+  transition: all 0.3s ease;
+  border: none;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
 }
 
 .btn:hover {
-  background: #b48eb4;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25);
 }
 
 .btn.secondary {
-  background: #c8a2c8;
+  background: linear-gradient(120deg, #d3b6e0, #c8e6df,#f7d4c8 );
+  background-size: 200% 200%;
+  animation: buttonGradient 12s ease infinite;
   color: #4a004a;
 }
-
-.btn.secondary:hover {
-  background: #c3a3c3;
-}
-
-.btn:active {
-  background: #9c7a9c;
-  transform: scale(0.97);
-  transition: background 0.1s, transform 0.1s;
-}
-
 
 footer {
   margin-top: auto;
@@ -71,6 +70,46 @@ footer {
   background: #f0e6f5;
   color: #4a004a;
 }
+
+/*baner*/
+.hero {
+  position: relative;
+  height: 250px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: white;
+}
+.hero-text {
+  background: none;
+  backdrop-filter: none;
+  padding: 0;
+  border-radius: 0;
+  color: inherit;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  background: linear-gradient(120deg,#823eaa,#ad71c9, #59e0c1, #f1805b);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: bannerGradient 20s ease infinite;
+  background-size: 200% 200%;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  margin-bottom: 10px;
+  letter-spacing: 2px;
+  color:#fff5ff;
+}
+
+.hero p {
+  font-size: 1.3rem;
+  color: #f3e6ff;
+  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.2);
+}
+
 
 /* ogólne formularze*/
 .form-container {
@@ -292,6 +331,42 @@ form button:hover {
 #showEditMode:hover {
   background-color: #bfa1ba;
 }
+
+@keyframes gradientMove {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes bannerGradient {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+@keyframes buttonGradient {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
 
 /* Dodaj i Edytuj małe ekrany */
 @media (max-width: 600px) {
