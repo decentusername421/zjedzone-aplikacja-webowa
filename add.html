@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zjedzone - Dodaj do bazy</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Nagłówek z banerem -->
+  <header class="hero">
+    <h1>Zjedzone</h1>
+    <p>Dodaj własne produkty i posiłki</p>
+    <div class="mode-buttons">
+      <button id="showAddMode" class="btn active">Dodaj własne produkty i posiłki</button>
+      <button id="showEditMode" class="btn">Edytuj własne produkty i posiłki</button>
+    </div>
+  </header>
+
+  <!-- Formularze Dodaj w boxie z zakładkami -->
+  <div class="form-container">
+
+    <div class="tab-buttons">
+      <button id="showProductForm" class="btn active">Dodaj produkt</button>
+      <button id="showMealForm" class="btn">Dodaj posiłek</button>
+    </div>
+
+    <!-- Formularz: dodawanie produktu -->
+    <section id="productForm" class="fade visible">
+      <h2>Dodaj nowy produkt</h2>
+      <form>
+        <label>Nazwa produktu:</label>
+        <input type="text" name="name" required>
+
+        <label>Kalorie (kcal / 100g):</label>
+        <input type="number" name="calories" required>
+
+        <label>Białko (g / 100g):</label>
+        <input type="number" name="protein" step="0.1" required>
+
+        <label>Tłuszcz (g / 100g):</label>
+        <input type="number" name="fat" step="0.1" required>
+
+        <label>Węglowodany (g / 100g):</label>
+        <input type="number" name="carbs" step="0.1" required>
+
+        <button type="submit" class="btn">Dodaj produkt do bazy</button>
+      </form>
+    </section>
+
+    <!-- Formularz: dodawanie posiłku -->
+    <section id="mealForm" class="fade" style="display:none;">
+      <h2>Dodaj nowy posiłek</h2>
+      <form>
+        <label>Nazwa posiłku:</label>
+        <input type="text" name="meal_name" required>
+
+        <div class="ingredients" id="mealIngredients">
+          <label>Składnik 1:</label>
+          <input type="text" name="ingredient1" placeholder="np. chleb na maślance..." required>
+        </div>
+
+        <button type="submit" class="btn">Dodaj posiłek do bazy</button>
+      </form>
+    </section>
+
+  </div>
+
+  <!-- Sekcja: edycja produktów i posiłków -->
+  <section id="editSection" class="fade hidden form-container">
+    <h2>Edytuj własne produkty i posiłki</h2>
+    <div class="search-container">
+      <input type="text" id="searchInput" placeholder="Wyszukaj produkt lub posiłek..." class="search-box">
+    </div>
+    <ul class="user-items">
+      <li><span class="tag produkt">Produkt</span> Owsianka – 350 kcal 
+        <button class="edit btn">Edytuj</button> 
+        <button class="delete btn">Usuń</button>
+      </li>
+      <li><span class="tag posilek">Posiłek</span> Śniadanie energetyczne 
+        <button class="edit btn">Edytuj</button> 
+        <button class="delete btn">Usuń</button>
+      </li>
+      <li><span class="tag produkt">Produkt</span> Masło orzechowe – 600 kcal 
+        <button class="edit btn">Edytuj</button> 
+        <button class="delete btn">Usuń</button>
+      </li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Zjedzone. Wszystkie prawa zastrzeżone.</p>
+  </footer>
+
+  <script>
+    // Elementy DOM
+const productForm = document.getElementById("productForm");
+const mealForm = document.getElementById("mealForm");
+const editSection = document.getElementById("editSection");
+
+const showAddMode = document.getElementById("showAddMode");
+const showEditMode = document.getElementById("showEditMode");
+
+const tabButtons = document.querySelector(".tab-buttons");
+const showProductForm = document.getElementById("showProductForm");
+const showMealForm = document.getElementById("showMealForm");
+
+// Domyślnie tryb Dodaj
+tabButtons.style.display = "flex";
+productForm.style.display = "block";
+mealForm.style.display = "none";
+editSection.style.display = "none";
+
+// --------------------
+// Przełączanie trybów
+// --------------------
+showAddMode.addEventListener("click", () => {
+  tabButtons.classList.remove("hidden");
+});
+
+showEditMode.addEventListener("click", () => {
+  tabButtons.classList.add("hidden");
+});
+
+// --------------------
+// Przełączanie formularzy Dodaj
+// --------------------
+showProductForm.addEventListener("click", () => {
+  productForm.style.display = "block";
+  mealForm.style.display = "none";
+  showProductForm.classList.add("active");
+  showMealForm.classList.remove("active");
+});
+
+showMealForm.addEventListener("click", () => {
+  productForm.style.display = "none";
+  mealForm.style.display = "block";
+  showMealForm.classList.add("active");
+  showProductForm.classList.remove("active");
+});
+
+    // Dodawanie kolejnych składników w posiłku
+    ingredientsContainer.addEventListener("input", () => {
+      const inputs = ingredientsContainer.querySelectorAll("input[type='text']");
+      const lastInput = inputs[inputs.length - 1];
+      if (lastInput.value.trim() !== "") {
+        const newIndex = inputs.length + 1;
+        const newLabel = document.createElement("label");
+        newLabel.textContent = `Składnik ${newIndex}:`;
+        const newInput = document.createElement("input");
+        newInput.type = "text";
+        newInput.name = `ingredient${newIndex}`;
+        newInput.placeholder = "Dodaj kolejny składnik...";
+        ingredientsContainer.appendChild(newLabel);
+        ingredientsContainer.appendChild(newInput);
+      }
+    });
+
+    // Wyszukiwarka w sekcji edycji
+    searchInput.addEventListener("input", () => {
+      const filter = searchInput.value.toLowerCase();
+      userItems.forEach(item => {
+        const text = item.textContent.toLowerCase();
+        item.style.display = text.includes(filter) ? "flex" : "none";
+      });
+    });
+  </script>
+</body>
+</html>
